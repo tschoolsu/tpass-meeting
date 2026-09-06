@@ -25,7 +25,7 @@
     "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "tpass-auth-js": "github:tschoolsu/tpass-auth-js#v1.1.1",
+    "tpass-auth-js": "github:tschoolsu/tpass-auth-js#v1.2.0",
     "tpass-ui": "github:tschoolsu/tpass-ui#v1.1.0"
   },
   "devDependencies": {
