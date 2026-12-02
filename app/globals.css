@@ -2,6 +2,11 @@
 @import "tpass-ui/theme.css";
 @source "../node_modules/tpass-ui/dist";
 
+/* next/font/local 的家族名不是字面 "Plus Jakarta Sans"，一定要經由 CSS 變數引用。 */
+@theme {
+  --font-sans: var(--font-plus-jakarta-sans), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   color-scheme: light; /* 嚴格 light-only，無 dark mode */
 }
