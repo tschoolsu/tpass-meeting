@@ -13,6 +13,8 @@ import { AgendaPanel } from "@/components/manage/agenda-panel";
 import { NotesPanel } from "@/components/manage/notes-panel";
 import { BasicsPanel } from "@/components/manage/basics-panel";
 import { ParticipantsPanel } from "@/components/manage/participants-panel";
+import { AgendaAssistant } from "@/components/agent/agenda-assistant";
+import { MinutesAssistant } from "@/components/agent/minutes-assistant";
 
 export function MeetingWorkbench({
   detail,
@@ -60,13 +62,23 @@ export function MeetingWorkbench({
       key: "agenda",
       title: "議程與表決案",
       summary: `${agenda.length} 項議程・${motions.length} 案表決`,
-      content: <AgendaPanel meetingId={meeting.id} agenda={agenda} />,
+      content: (
+        <div className="flex flex-col gap-5">
+          {phase === "closed" ? null : <AgendaAssistant meetingId={meeting.id} />}
+          <AgendaPanel meetingId={meeting.id} agenda={agenda} />
+        </div>
+      ),
     },
     {
       key: "notes",
       title: "會議紀錄與協作者",
       summary: `${notes.length} 則紀錄・${editors.length} 位協作者`,
-      content: <NotesPanel meetingId={meeting.id} notes={notes} editors={editors} />,
+      content: (
+        <div className="flex flex-col gap-5">
+          <MinutesAssistant meetingId={meeting.id} hasNotes={notes.length > 0} />
+          <NotesPanel meetingId={meeting.id} notes={notes} editors={editors} />
+        </div>
+      ),
     },
   ];
 

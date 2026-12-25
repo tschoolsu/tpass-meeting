@@ -8,11 +8,14 @@
     "build": "next build",
     "start": "next start -p 3009",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test lib/*.test.ts",
+    "test": "node --experimental-strip-types --test lib/*.test.ts lib/agent/*.test.ts",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "pnpm dlx tsx prisma/seed.ts"
+    "db:seed": "pnpm dlx tsx prisma/seed.ts",
+    "demo": "next dev -p 3009",
+    "demo:auth": "node scripts/demo-auth.mjs",
+    "demo:seed": "NODE_OPTIONS=--conditions=react-server pnpm dlx tsx scripts/demo-seed.ts"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
@@ -42,6 +45,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.3",
     "prisma": "7.10.0",
+    "server-only": "^0.0.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
